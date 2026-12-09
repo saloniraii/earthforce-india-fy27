@@ -45,13 +45,32 @@ b { font-weight:800; font-style:normal; }
 .pad { position:absolute; inset:0; padding:88px 100px; z-index:1; }
 
 .brand-lockup {
-  position:absolute; top:48px; right:72px; z-index:4;
-  display:flex; align-items:center; gap:22px;
+  position:absolute; top:36px; right:64px; z-index:4;
+  display:flex; align-items:center; gap:18px;
 }
-.brand-lockup--left { right:auto; left:72px; }
-.brand-ef { height:52px; width:auto; display:block; }
-.brand-sf { height:48px; width:auto; display:block; }
-.brand-div { width:2px; height:40px; background:rgba(255,255,255,.55); }
+.brand-ef { height:78px; width:auto; display:block; filter:drop-shadow(0 6px 18px rgba(0,0,0,.2)); }
+.brand-sf { height:36px; width:auto; display:block; opacity:.9; }
+.brand-div { width:2px; height:48px; background:rgba(255,255,255,.45); }
+.brand-mark {
+  height:64px; width:64px; border-radius:50%; display:block;
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+
+.hours-badge {
+  position:absolute; top:40px; left:64px; z-index:5;
+  display:flex; align-items:center; gap:14px;
+  padding:12px 22px 12px 16px; border-radius:999px;
+  background:linear-gradient(135deg, rgba(253,210,0,.95), #F5C400);
+  color:var(--green-deep); box-shadow:0 10px 28px rgba(0,0,0,.22);
+  border:2px solid rgba(255,255,255,.55);
+}
+.hours-badge .hours-num {
+  font-size:34px; font-weight:800; letter-spacing:-.03em; line-height:1;
+}
+.hours-badge .hours-label {
+  font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  line-height:1.2; max-width:90px;
+}
 
 .pagenum { position:absolute; right:48px; bottom:40px; font-size:15px; font-weight:500;
   letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.5); z-index:2; }
@@ -104,8 +123,8 @@ b { font-weight:800; font-style:normal; }
 
 /* Year timeline */
 .timeline-wrap {
-  position:absolute; left:100px; right:100px; top:150px; bottom:100px; z-index:1;
-  display:flex; flex-direction:column; gap:36px;
+  position:absolute; left:100px; right:100px; top:130px; bottom:90px; z-index:1;
+  display:flex; flex-direction:column; gap:28px;
 }
 .timeline-head .display { font-size:56px; }
 .timeline-head .lede { margin-top:12px; font-size:24px; max-width:900px; }
@@ -353,6 +372,62 @@ b { font-weight:800; font-style:normal; }
   border:1px solid rgba(255,255,255,.18); font-size:18px; font-weight:600;
 }
 
+/* Sugi gratitude */
+.gratitude {
+  position:absolute; left:100px; right:100px; top:150px; bottom:100px; z-index:1;
+  display:grid; grid-template-columns:1.15fr 0.95fr; gap:40px; align-items:stretch;
+}
+.gratitude-copy { display:flex; flex-direction:column; justify-content:center; }
+.gratitude-quote {
+  margin-top:20px; padding:36px 40px; border-radius:28px;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2);
+  position:relative;
+}
+.gratitude-quote::before {
+  content:"“"; position:absolute; top:8px; left:24px;
+  font-size:96px; font-weight:800; color:var(--yellow); line-height:1; opacity:.9;
+}
+.gratitude-quote p {
+  font-size:26px; font-weight:500; line-height:1.45; color:#fff;
+  padding-left:12px; margin-top:28px;
+}
+.gratitude-attr {
+  margin-top:22px; font-size:18px; font-weight:700; color:var(--green-mist);
+  letter-spacing:.04em;
+}
+.gratitude-shot {
+  border-radius:28px; overflow:hidden; min-height:420px;
+  background:linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+  border:1px dashed rgba(255,255,255,.3);
+  position:relative; display:flex; align-items:center; justify-content:center;
+}
+.gratitude-shot img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center;
+  opacity:0;
+}
+.gratitude-shot.has-img {
+  border-style:solid; border-color:rgba(255,255,255,.2);
+}
+.gratitude-shot.has-img img { opacity:1; }
+.gratitude-shot-ph {
+  text-align:center; color:rgba(255,255,255,.45); font-size:16px; font-weight:600;
+  letter-spacing:.06em; text-transform:uppercase; padding:24px; z-index:1;
+}
+.gratitude-shot-ph span { display:block; font-size:40px; margin-bottom:12px; }
+.gratitude-shot.has-img .gratitude-shot-ph { display:none; }
+
+.cover-hours {
+  margin-top:36px; display:inline-flex; align-items:baseline; gap:16px;
+  padding:20px 28px; border-radius:24px;
+  background:rgba(0,0,0,.18); border:1px solid rgba(253,210,0,.45);
+}
+.cover-hours .ch-num {
+  font-size:72px; font-weight:800; letter-spacing:-.04em; color:var(--yellow); line-height:1;
+}
+.cover-hours .ch-label {
+  font-size:22px; font-weight:700; color:rgba(255,255,255,.9); max-width:200px; line-height:1.25;
+}
+
 /* Journey bar */
 .journey {
   position:absolute; left:100px; right:160px; bottom:36px; z-index:3;
@@ -396,16 +471,25 @@ b { font-weight:800; font-style:normal; }
 
 <!-- 01 HOOK -->
 <section class="slide" data-idx="1">
-  <div class="brand-lockup brand-lockup--left">
-    <img class="brand-sf" src="assets/salesforce-logo-white.png" alt="Salesforce">
-    <span class="brand-div"></span>
+  <div class="hours-badge" data-noadvance>
+    <span class="hours-num" data-vto-hours>—</span>
+    <span class="hours-label">Volunteer hours · FY27</span>
+  </div>
+  <div class="brand-lockup">
+    <img class="brand-mark" src="assets/earthforce-icon.png" alt="">
     <img class="brand-ef" src="assets/earthforce-logo.png" alt="Earthforce">
+    <span class="brand-div"></span>
+    <img class="brand-sf" src="assets/salesforce-logo-white.png" alt="Salesforce">
   </div>
   <img class="star-deco" src="assets/star.png" alt="" style="top:160px;left:980px;width:48px">
   <div class="hero">
-    <div class="pill rise"><span class="live"></span> FY27 · Earthforce India</div>
+    <div class="pill rise"><span class="live"></span> FY27 · Earthforce India · 2-min story</div>
     <h1 class="display rise">The year we<br><b>showed up.</b></h1>
-    <p class="lede rise">From carpools for Salesforce Run to Jal-Setu at LEAD India — a walk through the moments that defined Earthforce India this year.</p>
+    <div class="cover-hours rise">
+      <span class="ch-num" data-vto-hours>—</span>
+      <span class="ch-label">total volunteer hours put into the planet</span>
+    </div>
+    <p class="lede rise">LEAD India. Leadership VTOs. Employee Impact partnerships. One community, showing up.</p>
   </div>
   <div class="hero-foot">Earthforce India · Impact story</div>
   <img class="star-deco" src="assets/star.png" alt="" style="right:140px;bottom:150px;width:72px;transform:rotate(12deg)">
@@ -415,15 +499,20 @@ b { font-weight:800; font-style:normal; }
 
 <!-- 02 WHO -->
 <section class="slide" data-idx="2">
+  <div class="hours-badge" data-noadvance>
+    <span class="hours-num" data-vto-hours>—</span>
+    <span class="hours-label">Volunteer hours · FY27</span>
+  </div>
   <div class="brand-lockup">
+    <img class="brand-mark" src="assets/earthforce-icon.png" alt="">
     <img class="brand-ef" src="assets/earthforce-logo.png" alt="Earthforce">
     <span class="brand-div"></span>
     <img class="brand-sf" src="assets/salesforce-logo-white.png" alt="Salesforce">
   </div>
-  <div class="center">
-    <div class="chapter-num rise">Chapter 01</div>
-    <h1 class="display rise" style="font-size:80px">It starts with<br>people who <b>show up.</b></h1>
-    <p class="lede rise">Earthforce is at its best on the ground — guiding tables, solving problems in real time, and turning a volunteering hour into something that lasts. Like the afternoon in Hyderabad when leaders assembled 170 RO purifiers, bringing safer water to over 1,100 children.</p>
+  <div class="center" style="padding-left:200px">
+    <div class="chapter-num rise">The thesis</div>
+    <h1 class="display rise" style="font-size:72px">People who<br><b>show up.</b></h1>
+    <p class="lede rise">On the floor. In real time. Turning a volunteering hour into safer water, warmer welcomes, and a habit of caring — like Jal-Setu: 170 RO purifiers, 1,100+ children.</p>
   </div>
   <div class="journey"><i style="width:40%"></i></div>
   <div class="pagenum">02 / 05</div>
@@ -431,7 +520,12 @@ b { font-weight:800; font-style:normal; }
 
 <!-- 03 YEAR TIMELINE -->
 <section class="slide" data-idx="3" data-timeline="1">
+  <div class="hours-badge" data-noadvance>
+    <span class="hours-num" data-vto-hours>—</span>
+    <span class="hours-label">Volunteer hours · FY27</span>
+  </div>
   <div class="brand-lockup">
+    <img class="brand-mark" src="assets/earthforce-icon.png" alt="">
     <img class="brand-ef" src="assets/earthforce-logo.png" alt="Earthforce">
     <span class="brand-div"></span>
     <img class="brand-sf" src="assets/salesforce-logo-white.png" alt="Salesforce">
@@ -469,102 +563,52 @@ b { font-weight:800; font-style:normal; }
   <div class="pagenum">03 / 05</div>
 </section>
 
-<!-- 04 ALWAYS ON — flip cards -->
-<section class="slide" data-idx="4" data-interactive="1">
+<!-- 04 SUGI GRATITUDE -->
+<section class="slide" data-idx="4">
+  <div class="hours-badge" data-noadvance>
+    <span class="hours-num" data-vto-hours>—</span>
+    <span class="hours-label">Volunteer hours · FY27</span>
+  </div>
   <div class="brand-lockup">
+    <img class="brand-mark" src="assets/earthforce-icon.png" alt="">
     <img class="brand-ef" src="assets/earthforce-logo.png" alt="Earthforce">
     <span class="brand-div"></span>
     <img class="brand-sf" src="assets/salesforce-logo-white.png" alt="Salesforce">
   </div>
-  <div class="pad">
-    <div class="chapter-num">Chapter 03 · #eq-earthforce-in</div>
-    <h1 class="display" style="font-size:64px">The quiet work<br>is still <b>work.</b></h1>
-    <p class="lede" style="margin-top:12px;max-width:900px">Between the bigger moments, we kept education going. Flip a card to see what showed up in the channel.</p>
-    <div class="flip-grid">
-      <button class="flip-card" data-noadvance type="button">
-        <div class="flip-inner">
-          <div class="flip-face front">
-            <span class="flip-deco flip-deco-1"></span>
-            <span class="flip-deco flip-deco-2"></span>
-            <span class="tag">📡 Always on</span>
-            <div class="flip-emoji">🌱</div>
-            <div class="big">Awareness posts</div>
-            <div class="small">Sustainability education that doesn’t wait for a stage.</div>
-            <div class="flip-prompt"><span class="arrow">→</span> Flip for more</div>
-          </div>
-          <div class="flip-face back">
-            <span class="flip-deco flip-deco-1"></span>
-            <span class="flip-deco flip-deco-2"></span>
-            <span class="tag">💬 In the channel</span>
-            <div class="flip-emoji">📣</div>
-            <div class="big">A drumbeat in Slack</div>
-            <div class="small">Regular posts in #eq-earthforce-in — keeping the planet in the conversation between events, not only during them.</div>
-            <div class="flip-prompt"><span class="arrow">←</span> Flip back</div>
-          </div>
-        </div>
-      </button>
-      <button class="flip-card" data-noadvance type="button">
-        <div class="flip-inner">
-          <div class="flip-face front">
-            <span class="flip-deco flip-deco-1"></span>
-            <span class="flip-deco flip-deco-2"></span>
-            <span class="tag">🤝 With DET India</span>
-            <div class="flip-emoji">👨‍👩‍👧</div>
-            <div class="big">Sustainable Parenting</div>
-            <div class="small">A webinar on raising kids in a digital world.</div>
-            <div class="flip-prompt"><span class="arrow">→</span> Flip for more</div>
-          </div>
-          <div class="flip-face back">
-            <span class="flip-deco flip-deco-1"></span>
-            <span class="flip-deco flip-deco-2"></span>
-            <span class="tag">✨ What landed</span>
-            <div class="flip-emoji">📱</div>
-            <div class="big">Screen time, with care</div>
-            <div class="small">Expert insights on managing screens, spotting digital addiction, and building real family connection.</div>
-            <div class="flip-prompt"><span class="arrow">←</span> Flip back</div>
-          </div>
-        </div>
-      </button>
-      <button class="flip-card" data-noadvance type="button">
-        <div class="flip-inner">
-          <div class="flip-face front">
-            <span class="flip-deco flip-deco-1"></span>
-            <span class="flip-deco flip-deco-2"></span>
-            <span class="tag">🌍 Next gen</span>
-            <div class="flip-emoji">🦸</div>
-            <div class="big">Little Earth Heroes</div>
-            <div class="small">A sustainability quiz for younger audiences.</div>
-            <div class="flip-prompt"><span class="arrow">→</span> Flip for more</div>
-          </div>
-          <div class="flip-face back">
-            <span class="flip-deco flip-deco-1"></span>
-            <span class="flip-deco flip-deco-2"></span>
-            <span class="tag">🎮 What landed</span>
-            <div class="flip-emoji">🌟</div>
-            <div class="big">Learning that feels like play</div>
-            <div class="small">A quiz built for little earth heroes — making sustainability sticky for the next generation.</div>
-            <div class="flip-prompt"><span class="arrow">←</span> Flip back</div>
-          </div>
-        </div>
-      </button>
+  <div class="gratitude">
+    <div class="gratitude-copy">
+      <div class="chapter-num">The proof</div>
+      <h1 class="display" style="font-size:56px">From Sugi,<br>with <b>gratitude.</b></h1>
+      <div class="gratitude-quote">
+        <p>Your volunteers were on the floor guiding tables and solving problems in real time. That is what turned an assembly activity into something that will change lives. It’s also what Earthforce is about.</p>
+        <div class="gratitude-attr">— Sugi Venkatesh · after LEAD India 2026</div>
+      </div>
+    </div>
+    <div class="gratitude-shot" id="sugiShot">
+      <div class="gratitude-shot-ph"><span>📨</span>Drop Sugi screenshot here<br><small style="text-transform:none;letter-spacing:0;font-weight:500;opacity:.8">assets/photos/sugi-note.jpg</small></div>
+      <img id="sugiShotImg" alt="Message from Sugi Venkatesh">
     </div>
   </div>
-  <div class="hint-chip">Click a card to flip it</div>
   <div class="journey"><i style="width:80%"></i></div>
   <div class="pagenum">04 / 05</div>
 </section>
 
 <!-- 05 CLOSE -->
 <section class="slide" data-idx="5">
+  <div class="hours-badge" data-noadvance>
+    <span class="hours-num" data-vto-hours>—</span>
+    <span class="hours-label">Volunteer hours · FY27</span>
+  </div>
   <div class="brand-lockup">
+    <img class="brand-mark" src="assets/earthforce-icon.png" alt="">
     <img class="brand-ef" src="assets/earthforce-logo.png" alt="Earthforce">
     <span class="brand-div"></span>
     <img class="brand-sf" src="assets/salesforce-logo-white.png" alt="Salesforce">
   </div>
-  <div class="center">
-    <div class="chapter-num rise">Closing</div>
-    <h1 class="display rise" style="font-size:72px">Better people<br>for the <b>planet.</b></h1>
-    <p class="close-note rise">Thank you to Employee Impact for partnering on every flagship, and to every Earthforce volunteer who showed up — on the floor, in the channel, and everywhere in between.</p>
+  <div class="center" style="padding-left:200px">
+    <div class="chapter-num rise">Close</div>
+    <h1 class="display rise" style="font-size:68px">Better people<br>for the <b>planet.</b></h1>
+    <p class="close-note rise">Thank you to Employee Impact — and to every volunteer who made these hours real. We’re ready for FY28.</p>
     <div class="close-partners rise">
       <span>Employee Impact</span>
       <span>Earthforce volunteers</span>
@@ -585,6 +629,9 @@ b { font-weight:800; font-style:normal; }
 </div>
 
 <script>
+/* Put the real FY27 total here — updates the yellow badge on every slide */
+const VTO_HOURS = '—';
+
 const STORIES = {
   run: {
     kicker: 'Annual flagship · with Employee Impact',
@@ -634,16 +681,40 @@ class Deck {
     this.isActive = false;
     this.tlIndex = 0;
     this.tlStops = Array.from(document.querySelectorAll('#timelineStops .t-stop'));
+    this.syncHours();
+    this.loadSugiShot();
     this.scale();
     window.addEventListener('resize', () => this.scale());
     this.keys(); this.touch(); this.wheel(); this.clickNav(); this.edit();
-    this.wireFlips();
     const fromHash = parseInt((location.hash || '').replace('#', ''), 10);
     this.show(Number.isFinite(fromHash) && fromHash > 0 ? fromHash - 1 : 0);
     window.addEventListener('hashchange', () => {
       const n = parseInt((location.hash || '').replace('#', ''), 10);
       if (Number.isFinite(n) && n > 0) this.show(n - 1);
     });
+  }
+  syncHours() {
+    document.querySelectorAll('[data-vto-hours]').forEach(el => { el.textContent = VTO_HOURS; });
+  }
+  loadSugiShot() {
+    const slot = document.getElementById('sugiShot');
+    const img = document.getElementById('sugiShotImg');
+    if (!slot || !img) return;
+    const exts = ['jpg', 'jpeg', 'png', 'webp'];
+    const names = ['sugi-note', 'sugi', 'feedback-sugi'];
+    let i = 0;
+    const tryNext = () => {
+      if (i >= names.length * exts.length) return;
+      const name = names[Math.floor(i / exts.length)];
+      const ext = exts[i % exts.length];
+      i++;
+      const url = 'assets/photos/' + name + '.' + ext;
+      const probe = new Image();
+      probe.onload = () => { img.src = url; slot.classList.add('has-img'); };
+      probe.onerror = tryNext;
+      probe.src = url;
+    };
+    tryNext();
   }
   scale() {
     const f = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
@@ -768,22 +839,14 @@ class Deck {
       this.next();
     });
   }
-  wireFlips() {
-    document.querySelectorAll('.flip-card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        e.stopPropagation();
-        card.classList.toggle('flipped');
-      });
-    });
-  }
   edit() {
     const hot = document.querySelector('.edit-hotzone');
     const btn = document.getElementById('editToggle');
     let t = null;
     const els = () => document.querySelectorAll(
       '.display,.lede,.kicker,.hero-foot,.chapter-num,.pill,.footer,.close-note,' +
-      '#spKicker,#spTitle,#spBody,.t-label,.t-date,' +
-      '.flip-face .big,.flip-face .small,.beat-q,.beat-a,.num-card .t,.num-card .s');
+      '#spKicker,#spTitle,#spBody,.t-label,.t-date,.gratitude-quote p,.gratitude-attr,' +
+      '.hours-num,.hours-label,.ch-num,.ch-label');
     const toggle = () => {
       this.isActive = !this.isActive;
       btn.classList.toggle('active', this.isActive);
